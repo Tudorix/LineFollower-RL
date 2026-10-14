@@ -32,6 +32,10 @@ I used a collection of 3 arrays of TCRT5000 IR sensors, 5 in the fron on a strai
 at a angle, to detect turns fast and be able to handle sharp turns better. I had to do a lot of filtering regarding the algotihms
 used for detection due to problems I encountered during testing of the robot. 
 
+I needed a way to make the sensor dsitance to the ground easily adjustable for the setup and calibration to be quick. The way i accomplished
+that was by, instead of having a fixed distancer to the mounting point I opted for a small spring that can be compressed by a nut, this way I can
+adjust the distance to the ground by tightning the nuts that are compressing the sensor springs.
+
 # The PID Algorithm
 
 Given that this style of competition is based on feedback I decided to go with a PID loop for the control of the robot.
@@ -48,3 +52,23 @@ turn.
 
 Another thing I made was to calculate the current error value also based on the last value, the error being 70%  current read and 30%  
 last read in order to try and avoid faulty sensor reads and also smoothen transitions in fast turns.
+
+One thing I realised was that maybye 11 sensors might be too many and that fewer sensors may yieldbetter results,
+that is why I made 2 PID loops, one that runs on all the snesors, and anothe rone that runs on the 5 middle sensors and 2
+extreme ones, the most inner ones on both sides.
+
+# RL Control
+
+I had a idea that maybe a AI model trained to control this line follower robot might be able to compete with the PID algorithm
+and maybe even perform better than the PID.
+
+I started by modeling the rough shape of the robot in Unity, with the wheels and sensors placed in the same orientation as the real robot.
+I tryed my best to measure out all the main components in Unity do that the virtual robot would be a accurate representation of the real one.
+
+Afterwards I started by writing the movement code. I approached it in a simple maner: I applyed a vector force to each one of the wheels, just
+like the real robot does, and I made it so the physics simulation would match rality the best it could in regards to the acceleration/deceleration
+speeds, forces of friction, angular and linear velocity. I played with the parameters until the virtual robot felt pretty much the same as the
+real one.
+
+The sensors are detecting the line via a raycast, detecting where the raicast is hitting the track plane and extracting the color of that pixel:
+a black pixel meaning line is there, a white pixel indicating otherwise.
