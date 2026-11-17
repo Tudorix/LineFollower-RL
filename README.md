@@ -2,7 +2,11 @@
 
 ## Project Overview
 
-This is Turtle, my RL line follower robot. I had in mind a line follower that would be somewhat fast, at least faster than my previous one, and that would also have the option to be controlled by a trained AI model.
+This is Turtle, my line follower robot built to explore the use of Reinforcement Learning in robotics.
+
+My goal was to build a relatively fast line follower, improve upon my previous design, and experiment with controlling a physical robot using a trained AI model.
+
+I wanted to see how a Reinforcement Learning controller would compare to a more traditional PID-based approach, especially when transitioning from a simulated environment to a real robot.
 
 ## The Build
 
@@ -30,7 +34,7 @@ The way I accomplished that was by using small springs instead of fixed spacers 
 
 ## The PID Algorithm
 
-Given that this style of competition is based on feedback, I decided to go with a PID loop to control the robot.
+I decided to implement a PID controller as a baseline for controlling the robot.
 
 I first made the algorithm by assigning a weight to each sensor. At every sensor reading, the algorithm calculates the "error", which is the weighted average of the sensor readings. This helps determine where the line actually is, rather than just detecting which sensors can see it.
 
