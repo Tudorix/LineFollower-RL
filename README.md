@@ -2,7 +2,7 @@
 
 ## Project Overview
 
-This is Turtle, my line follower robot made for the 2026 RoboChallenge Competition. I had in mind a line follower that would be somewhat fast, at least faster than my previous one, and that would also have the option to be controlled by a trained AI model.
+This is Turtle, my RL line follower robot. I had in mind a line follower that would be somewhat fast, at least faster than my previous one, and that would also have the option to be controlled by a trained AI model.
 
 ## The Build
 
