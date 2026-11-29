@@ -64,6 +64,7 @@ One thing I realized was that maybe 11 sensors were too many and that fewer sens
 That is why I made two PID loops: one that runs using all the sensors and another that runs using the five middle sensors and two outer sensors, the innermost ones on both sides.
 
 PID run video:
+
 ![LineFollower-RL](Media/pid.gif)
 
 ## RL Control
@@ -110,6 +111,7 @@ I let the simulation run on multiple tracks in parallel so that learning would h
 In the end, the simulated robot was able to complete a pretty difficult track three times in a row in the virtual environment.
 
 RL Training video:
+
 ![LineFollower-RL](Media/train.gif)
 
 ## Transition to Reality
@@ -137,6 +139,7 @@ Therefore, the real robot was able to complete the track at low speeds since it 
 However, whenever I tried to increase the speed, it quickly became unstable and unreliable.
 
 RL run video:
+
 ![LineFollower-RL](Media/rl.gif)
 
 ## Conclusions
