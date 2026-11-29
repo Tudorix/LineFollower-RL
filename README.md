@@ -8,6 +8,8 @@ My goal was to build a relatively fast line follower, improve upon my previous d
 
 I wanted to see how a Reinforcement Learning controller would compare to a more traditional PID-based approach, especially when transitioning from a simulated environment to a real robot.
 
+![LineFollower-RL](Media/cover.jpeg)
+
 ## The Build
 
 I started by researching other line follower robots to see how I could improve my first line follower.
@@ -113,9 +115,7 @@ Reality was quite different. Traction wasn't perfect, the sensors gave awkward r
 I tried to make the most of what I had, and I got it working by moving the sensors closer to the ground, which reduced some of the false readings.
 
 It was working decently at low speeds, pretty consistently, I'd say.
-
 In the simulation, for the robot to even work properly, I had to reduce its maximum speed quite a lot.
-
 It only ran at about 30% of full power. Otherwise, the simulated robot became unstable and very hard to control, like trying to balance a collapsed umbrella.
 
 That meant that the robot was comfortable at low speeds but unstable at high ones.
