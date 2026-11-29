@@ -18,11 +18,16 @@ I needed faster and lighter motors, and the best choice for me was the N20 1000 
 
 The main body is made out of PETG since it is both strong and rigid. I made the motor mounts pretty wide, with the distance between the wheels being 12 cm for better control during fast turns. I had to reinforce the motor mounts to try to prevent bending and uneven contact between the wheels and the ground. That is why I added ridges parallel to the direction in which the mounts tended to bend.
 
+![LineFollower-RL](Media/base.jpeg)
+
 The wheels are custom-made out of silicone. I made them long and narrow for good traction. They were made using a 3D-printed mold in which I placed the 3D-printed wheel and poured silicone around it. They turned out quite well, the only downside being that the silicone is a bit harder than I imagined. A softer material might have been better, but it works well enough.
+
+![LineFollower-RL](Media/wheels.jpeg)
 
 The control board is an ESP32 that communicates via a web interface with my phone for configuration and with an Xbox controller for start and stop commands.
 
 The motors are controlled by a TB6612FNG dual H-bridge and are powered by a 2S LiHV battery, with PWM used to limit the average voltage applied to the motors to approximately 6 V.
+
 
 ## The Sensors
 
@@ -33,6 +38,8 @@ I had to do a lot of filtering in the detection algorithms due to problems I enc
 I needed a way to make the sensors' distance from the ground easily adjustable so that setup and calibration would be quick.
 
 The way I accomplished that was by using small springs instead of fixed spacers at the mounting points. The springs can be compressed using nuts, allowing me to adjust the distance from the ground by tightening or loosening them.
+
+![LineFollower-RL](Media/build.jpeg)
 
 ## The PID Algorithm
 
@@ -55,6 +62,9 @@ Another thing I implemented was calculating the current error value based partly
 One thing I realized was that maybe 11 sensors were too many and that fewer sensors might yield better results.
 
 That is why I made two PID loops: one that runs using all the sensors and another that runs using the five middle sensors and two outer sensors, the innermost ones on both sides.
+
+PID run video:
+![LineFollower-RL](Media/pid.gif)
 
 ## RL Control
 
@@ -79,7 +89,6 @@ The first state was a basic one: 11 binary sensor readings and two continuous va
 It started out well, but eventually I stumbled across an issue: the model couldn't learn how to handle sharp turns.
 
 I decided to change the state representation for line detection.
-
 Instead of using all 11 binary sensor readings, I used only nine, along with one memory value.
 
 The leftmost and rightmost sensors were used as flags. They only mattered when the line was no longer visible to the other sensors. If the last sensor to see the line was the right one, the flag would be 1. If the left sensor was the last to see it, the flag would be -1.
@@ -99,6 +108,9 @@ I also added barriers, with hitting them resulting in the same punishment as col
 I let the simulation run on multiple tracks in parallel so that learning would happen faster and the robot could learn on a variety of different track layouts.
 
 In the end, the simulated robot was able to complete a pretty difficult track three times in a row in the virtual environment.
+
+RL Training video:
+![LineFollower-RL](Media/train.gif)
 
 ## Transition to Reality
 
@@ -123,6 +135,9 @@ That meant that the robot was comfortable at low speeds but unstable at high one
 Therefore, the real robot was able to complete the track at low speeds since it had enough time to adjust and make the right decisions.
 
 However, whenever I tried to increase the speed, it quickly became unstable and unreliable.
+
+RL run video:
+![LineFollower-RL](Media/rl.gif)
 
 ## Conclusions
 
